@@ -1,0 +1,13 @@
+{
+  "nom": "Néon rose",
+  "description": "Comme Néon, mais les contours des surfaces grises brillent en rose et violet",
+  "auteur": "Néon calculé (sans IA)",
+  "conseille": [
+    "WhatsApp",
+    "Discord"
+  ],
+  "interface": {
+    "accent": "rose",
+    "ips": 24
+  }
+}

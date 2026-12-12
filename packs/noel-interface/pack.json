@@ -1,0 +1,17 @@
+{
+  "nom": "Noël (interface)",
+  "description": "Chaque élément de l'interface habillé pour Noël : surfaces vert sapin, contours dorés qui brillent, textes crème et neige posée sur le haut des barres, boutons et images",
+  "auteur": "Calculé (sans IA)",
+  "conseille": [
+    "YouTube"
+  ],
+  "interface": {
+    "accent": "or",
+    "nuit": "#0C2A1E",
+    "texte": "#FFF4E0",
+    "teinte": 0.05,
+    "neige": true,
+    "lueur": 0.8,
+    "ips": 24
+  }
+}

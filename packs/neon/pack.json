@@ -1,0 +1,14 @@
+{
+  "nom": "Néon",
+  "description": "Chaque élément de l'interface passe en néon : fond bleu nuit, contours lumineux de la couleur d'origine autour des barres, boutons et champs, textes et icônes qui brillent (comme ton pack Neon d'Among Us)",
+  "auteur": "Néon calculé (sans IA), comme l'interface du pack Neon d'Among Us",
+  "conseille": [
+    "YouTube",
+    "WhatsApp",
+    "Discord"
+  ],
+  "interface": {
+    "accent": "cyan",
+    "ips": 24
+  }
+}

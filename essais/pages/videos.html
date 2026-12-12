@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Essai FT - Vidéos</title>
+<style>
+body{margin:0;font-family:Roboto,Arial,sans-serif;background:#0f0f0f;color:#f1f1f1;overflow:hidden}
+.haut{height:56px;display:flex;align-items:center;padding:0 16px;gap:16px}
+.logo{display:flex;align-items:center;gap:4px;font-weight:700;font-size:20px;letter-spacing:-1px;width:200px}
+.logo i{width:30px;height:21px;background:#f00;border-radius:6px;display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;left:11px;top:5px;border-left:9px solid #fff;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+.rech{flex:1;max-width:560px;margin:0 auto;display:flex}
+.rech input{flex:1;height:38px;box-sizing:border-box;background:#121212;border:1px solid #303030;border-radius:20px 0 0 20px;color:#fff;padding:0 16px;font-size:16px}
+.rech button{width:64px;height:38px;background:#222;border:1px solid #303030;border-left:0;border-radius:0 20px 20px 0;color:#fff;font-size:16px}
+.ic{width:40px;height:40px;border-radius:50%;background:#272727;display:flex;align-items:center;justify-content:center;font-size:17px}
+.cote{position:fixed;top:56px;left:0;width:216px;padding:12px}
+.cote div{height:40px;border-radius:10px;display:flex;align-items:center;padding:0 12px;gap:20px;font-size:14px}
+.cote div.sel{background:#272727;font-weight:500}
+.cote hr{border:0;border-top:1px solid #3f3f3f;margin:12px 0}
+.chips{margin-left:240px;display:flex;gap:12px;padding:12px 0}
+.chips span{background:#272727;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:500}
+.chips span.sel{background:#f1f1f1;color:#0f0f0f}
+.grille{margin-left:240px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 16px;padding-right:16px}
+.v img.m{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+.v .t{display:flex;gap:12px;margin-top:12px}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+.titre{font-size:16px;font-weight:500;line-height:22px}
+.meta{color:#aaa;font-size:14px;line-height:20px}
+.abo{background:#f1f1f1;color:#0f0f0f;border-radius:18px;padding:8px 16px;font-weight:500;font-size:14px}
+body.clair{background:#fff;color:#0f0f0f}
+.clair .rech input{background:#fff;border-color:#ccc;color:#0f0f0f}
+.clair .rech button{background:#f8f8f8;border-color:#ccc;color:#0f0f0f}
+.clair .ic,.clair .cote div.sel,.clair .chips span{background:#f2f2f2}
+.clair .chips span.sel{background:#0f0f0f;color:#fff}
+.clair .meta{color:#606060}
+.clair .abo{background:#0f0f0f;color:#fff}
+.clair .cote hr{border-top-color:#e5e5e5}
+</style></head>
+<body><script>if(location.hash=='#clair')document.body.className='clair'</script>
+<div class="haut"><div class="logo"><i></i>MaTube</div>
+<div class="rech"><input placeholder="Rechercher"><button>&#128269;</button></div>
+<div class="ic">&#127908;</div><div class="ic">&#128276;</div><span class="abo">S'abonner</span></div>
+<div class="cote"><div class="sel">&#8962; Accueil</div><div>&#9654; Shorts</div><div>&#9776; Abonnements</div><hr>
+<div>&#128336; Historique</div><div>&#9835; Musique</div><div>&#127918; Jeux vidéo</div><div>&#127942; Sport</div><hr><div>&#9881; Paramètres</div></div>
+<div class="chips"><span class="sel">Tous</span><span>Jeux vidéo</span><span>Minecraft</span><span>Musique</span><span>En direct</span><span>Mix</span><span>Récemment publiées</span></div>
+<div class="grille">
+<div class="v"><img class="m" src="file:///C:/Windows/Web/Wallpaper/ThemeA/img20.jpg"><div class="t"><img class="av" src="file:///C:/Windows/Web/Wallpaper/ThemeB/img25.jpg"><div><div class="titre">Construire une base secrète sous l'océan</div><div class="meta">Chaîne Exemple<br>1,2 M de vues · il y a 3 jours</div></div></div></div>
+<div class="v"><img class="m" src="file:///C:/Windows/Web/Wallpaper/ThemeB/img24.jpg"><div class="t"><img class="av" src="file:///C:/Windows/Web/Wallpaper/ThemeC/img28.jpg"><div><div class="titre">Les 10 plus beaux paysages du monde</div><div class="meta">Voyages et Nature<br>530 k vues · il y a 1 semaine</div></div></div></div>
+<div class="v"><img class="m" src="file:///C:/Windows/Web/Wallpaper/ThemeC/img29.jpg"><div class="t"><img class="av" src="file:///C:/Windows/Web/Wallpaper/ThemeA/img22.jpg"><div><div class="titre">Recette facile : gâteau au chocolat</div><div class="meta">Cuisine Rapide<br>88 k vues · il y a 2 heures</div></div></div></div>
+<div class="v"><img class="m" src="file:///C:/Windows/Web/Wallpaper/ThemeA/img21.jpg"><div class="t"><img class="av" src="file:///C:/Windows/Web/Wallpaper/ThemeB/img26.jpg"><div><div class="titre">Speedrun record du monde</div><div class="meta">Gaming FR<br>2,4 M de vues · il y a 1 mois</div></div></div></div>
+<div class="v"><img class="m" src="file:///C:/Windows/Web/Wallpaper/ThemeB/img27.jpg"><div class="t"><img class="av" src="file:///C:/Windows/Web/Wallpaper/ThemeA/img23.jpg"><div><div class="titre">Musique calme pour réviser</div><div class="meta">Lofi Étude<br>12 M de vues · il y a 2 ans</div></div></div></div>
+<div class="v"><img class="m" src="file:///C:/Windows/Web/Wallpaper/Spotlight/img14.jpg"><div class="t"><img class="av" src="file:///C:/Windows/Web/Wallpaper/ThemeC/img28.jpg"><div><div class="titre">Comment dessiner un dragon</div><div class="meta">Art Facile<br>301 k vues · il y a 5 jours</div></div></div></div>
+</div></body></html>

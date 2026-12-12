@@ -1,0 +1,101 @@
+{
+  "nom": "Noël",
+  "description": "Guirlande lumineuse, bonnet du Père Noël, sucre d'orge et neige qui tombe",
+  "auteur": "Images dessinées par Gemini",
+  "conseille": [
+    "YouTube"
+  ],
+  "cadre": {
+    "bande": "sucre_orge.png",
+    "epaisseur": 9,
+    "coin": "boule.png",
+    "tailleCoin": 26
+  },
+  "haut": {
+    "image": "guirlande.png",
+    "hauteur": 54,
+    "decalage": -12
+  },
+  "bas": {
+    "image": "neige.png",
+    "hauteur": 46,
+    "decalage": 8
+  },
+  "autocollants": [
+    {
+      "image": "bonnet.png",
+      "coin": "haut-gauche",
+      "largeur": 104,
+      "x": 34,
+      "y": 2,
+      "rotation": -24
+    },
+    {
+      "image": "houx.png",
+      "coin": "haut-droite",
+      "largeur": 74,
+      "x": 168,
+      "y": 30,
+      "rotation": 12
+    },
+    {
+      "image": "bonhomme.png",
+      "coin": "bas-droite",
+      "largeur": 84,
+      "x": 62,
+      "y": 54
+    },
+    {
+      "image": "cadeau.png",
+      "coin": "bas-gauche",
+      "largeur": 58,
+      "x": 50,
+      "y": 38,
+      "rotation": -6
+    }
+  ],
+  "particules": [
+    {
+      "images": [
+        "flocon1.png",
+        "flocon2.png",
+        "flocon3.png",
+        "flocon4.png"
+      ],
+      "sens": "bas",
+      "nombre": 42,
+      "taille": [
+        10,
+        24
+      ],
+      "vitesse": [
+        22,
+        60
+      ],
+      "vent": 8,
+      "oscillation": 16,
+      "opacite": 0.85
+    },
+    {
+      "images": [
+        "lueur:#FFE27A",
+        "lueur:#FF5A5A",
+        "lueur:#7CFF8A",
+        "lueur:#7CC8FF"
+      ],
+      "sens": "scintille",
+      "zone": "haut",
+      "nombre": 12,
+      "taille": [
+        14,
+        30
+      ],
+      "tourne": false,
+      "opacite": 0.9
+    }
+  ],
+  "effets": {
+    "vignette": 0.16,
+    "couleurVignette": "#3A0010"
+  }
+}

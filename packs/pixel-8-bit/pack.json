@@ -1,0 +1,53 @@
+{
+  "nom": "Pixel 8-bit",
+  "description": "Toute la fenêtre en gros pixels, couleurs de console rétro, cadre en pierre et cœurs qui montent",
+  "auteur": "Images dessinées par Gemini",
+  "conseille": [
+    "WhatsApp"
+  ],
+  "cadre": {
+    "image": "cadre.png",
+    "coupe": 131,
+    "epaisseur": 20,
+    "repeter": true
+  },
+  "autocollants": [
+    {
+      "image": "chat.png",
+      "coin": "haut",
+      "position": 0.78,
+      "largeur": 46,
+      "y": 8
+    }
+  ],
+  "particules": [
+    {
+      "images": [
+        "coeur.png",
+        "etoile.png",
+        "piece.png",
+        "note.png",
+        "diamant.png"
+      ],
+      "sens": "haut",
+      "nombre": 16,
+      "taille": [
+        16,
+        26
+      ],
+      "vitesse": [
+        18,
+        40
+      ],
+      "oscillation": 10,
+      "tourne": false,
+      "opacite": 0.9
+    }
+  ],
+  "filtre": {
+    "pixels": 3,
+    "palette": "pico8",
+    "tramage": 0.35,
+    "ips": 30
+  }
+}

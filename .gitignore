@@ -1,0 +1,7 @@
+# réglages, journal, sauvegardes des images d'origine : propres à chaque ordinateur
+/donnees/
+# fichiers construits (le .exe est dans les versions publiées)
+/obj/
+*.exe
+*.ancien
+__pycache__/
