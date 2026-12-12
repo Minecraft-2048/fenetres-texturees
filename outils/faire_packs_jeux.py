@@ -211,6 +211,22 @@ def pack_roblox(planche, nom, description, neon):
 
 # ------------------------------------------------------------------ Among Us (outil de découpe du mod de packs)
 
+def sans_traits(img):
+    """Efface les fins traits de séparation des cases (lignes presque complètes d'une autre couleur que le fond)."""
+    a = np.asarray(img.convert("RGB")).copy()
+    fond = np.median(a.reshape(-1, 3), axis=0).astype(np.uint8)
+    autre = np.abs(a.astype(np.int16) - fond.astype(np.int16)).sum(axis=2) > 90
+    for axe in (0, 1):
+        for i in np.where(autre.mean(axis=1 - axe) > 0.85)[0]:
+            sl = slice(max(0, i - 2), i + 3)
+            if axe == 0:
+                a[sl] = fond
+            else:
+                a[:, sl] = fond
+    return Image.fromarray(a)
+
+
+
 def pack_among_us(planche, nom, description):
     print("Among Us (%s)" % nom)
     tmp = tempfile.mkdtemp(prefix="pdt-among-us-")
@@ -219,7 +235,10 @@ def pack_among_us(planche, nom, description):
                      "7=vitalsButton:113x79", "7=roles_vitals_ability:115x80",
                      "8=mapAdmin:110x110", "8=mapAdminAirship:110x105", "8=mapAdminMIRA:110x127", "8=mapAdminPolus:110x114",
                      "9=pack:64x64"]
-    subprocess.run([sys.executable, "-I", OUTIL_AMONG_US, os.path.join(PLANCHES, planche), tmp, "3x3", "--lisse"] + cases_sprites, check=True)
+    propre = tmp + "-planche.png"   # planche sans les traits entre les cases
+    sans_traits(Image.open(os.path.join(PLANCHES, planche))).save(propre)
+    subprocess.run([sys.executable, "-I", OUTIL_AMONG_US, propre, tmp, "3x3", "--lisse"] + cases_sprites, check=True)
+    os.remove(propre)
     f = {n: open(os.path.join(tmp, n), "rb").read() for n in os.listdir(tmp)}
     shutil.rmtree(tmp, ignore_errors=True)
     f["pack.txt"] = description.encode("utf-8")
@@ -280,11 +299,12 @@ def bloc(cellule, nom):
     return Image.fromarray(rgba, "RGBA")
 
 
-def pack_minecraft():
-    print("Minecraft (Néon)")
+def pack_minecraft(nom_pack="Néon", planches=("minecraft-neon-gemini-1.png", "minecraft-neon-gemini-2.png"),
+                   description="Néon : blocs sombres aux lignes lumineuses (textures faites avec Gemini)"):
+    print("Minecraft (%s)" % nom_pack)
     f = {}
     blocs = {}
-    for planche, noms in (("minecraft-neon-gemini-1.png", PLANCHE1), ("minecraft-neon-gemini-2.png", PLANCHE2)):
+    for planche, noms in zip(planches, (PLANCHE1, PLANCHE2)):
         img = Image.open(os.path.join(PLANCHES, planche)).convert("RGB")
         for k, c in enumerate(cases(img, 4, 4)):
             nom = noms[k // 4][k % 4]
@@ -299,11 +319,11 @@ def pack_minecraft():
         src = blocs[n] if n != "grass_block_side" else blocs[n]
         ic.paste(src.resize((64, 64), Image.NEAREST), ((k % 2) * 64, (k // 2) * 64))
     f["pack.png"] = png(ic)
-    meta = {"pack": {"description": "Néon : blocs sombres aux lignes lumineuses (textures faites avec Gemini)",
+    meta = {"pack": {"description": description,
                      "pack_format": 88, "supported_formats": {"min_inclusive": 46, "max_inclusive": 999},
                      "min_format": 46, "max_format": 999}}
     f["pack.mcmeta"] = json.dumps(meta, ensure_ascii=False, indent=2).encode("utf-8")
-    zipper(os.path.join(PACKS, "Minecraft", "Néon.zip"), f)
+    zipper(os.path.join(PACKS, "Minecraft", nom_pack + ".zip"), f)
     return f
 
 
@@ -318,6 +338,13 @@ PACKS_A_FAIRE = {
     "amongus-galaxie": lambda: pack_among_us("amongus-galaxie-chatgpt.png", "Galaxie",
                                              "Galaxie : boutons d'action en métal bleu nuit et violet, avec étoiles et planètes " + BOUTONS + " — images faites avec ChatGPT"),
     "minecraft-neon": lambda: pack_minecraft(),
+    # 12/12 : Galaxie et Océan (planches Gemini)
+    "roblox-galaxie": lambda: pack_roblox("roblox-galaxie-gemini.png", "Galaxie",
+                                          "Galaxie : gant d'astronaute, curseur fusée, viseur doré, soleil éclatant et lune bleue (images faites avec Gemini)", False),
+    "amongus-ocean": lambda: pack_among_us("amongus-ocean-gemini.png", "Océan",
+                                           "Océan : boutons d'action sous-marins, conque, trident, mine marine et carte au trésor " + BOUTONS + " — images faites avec Gemini"),
+    "minecraft-galaxie": lambda: pack_minecraft("Galaxie", ("minecraft-galaxie-gemini-1.png", "minecraft-galaxie-gemini-2.png"),
+                                                "Galaxie : roche d'astéroïde, cristaux, étoiles et nébuleuses (textures faites avec Gemini)"),
 }
 
 if __name__ == "__main__":

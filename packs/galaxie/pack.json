@@ -1,0 +1,102 @@
+{
+  "nom": "Galaxie",
+  "description": "Guirlande de planètes, ceinture d'astéroïdes, astronaute, fusée et étoiles qui scintillent",
+  "auteur": "Images dessinées par Gemini",
+  "conseille": [
+    "ChatGPT",
+    "Claude"
+  ],
+  "cadre": {
+    "bande": "cadre_etoiles.png",
+    "epaisseur": 9,
+    "coin": "etoile3.png",
+    "tailleCoin": 26
+  },
+  "haut": {
+    "image": "guirlande.png",
+    "hauteur": 40,
+    "decalage": -8
+  },
+  "bas": {
+    "image": "asteroides.png",
+    "hauteur": 50,
+    "decalage": 10
+  },
+  "autocollants": [
+    {
+      "image": "astronaute.png",
+      "coin": "haut-gauche",
+      "largeur": 84,
+      "x": 40,
+      "y": 12,
+      "rotation": -12
+    },
+    {
+      "image": "planete.png",
+      "coin": "haut-droite",
+      "largeur": 96,
+      "x": 170,
+      "y": 28,
+      "rotation": 8
+    },
+    {
+      "image": "fusee.png",
+      "coin": "bas-droite",
+      "largeur": 72,
+      "x": 62,
+      "y": 62,
+      "rotation": 18
+    },
+    {
+      "image": "extraterrestre.png",
+      "coin": "bas-gauche",
+      "largeur": 58,
+      "x": 52,
+      "y": 46
+    }
+  ],
+  "particules": [
+    {
+      "images": [
+        "etoile1.png",
+        "etoile2.png",
+        "etoile3.png",
+        "etoile4.png"
+      ],
+      "sens": "scintille",
+      "nombre": 26,
+      "taille": [
+        10,
+        22
+      ],
+      "tourne": false,
+      "opacite": 0.95
+    },
+    {
+      "images": [
+        "comete.png",
+        "etoile_filante.png",
+        "lune.png",
+        "terre.png",
+        "soucoupe.png",
+        "satellite.png"
+      ],
+      "sens": "flotte",
+      "nombre": 6,
+      "taille": [
+        22,
+        34
+      ],
+      "vitesse": [
+        10,
+        22
+      ],
+      "tourne": false,
+      "opacite": 0.9
+    }
+  ],
+  "effets": {
+    "vignette": 0.18,
+    "couleurVignette": "#0A0630"
+  }
+}

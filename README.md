@@ -34,10 +34,10 @@ Rien n'est modifié dans l'appli. Les thèmes se remettent tout seuls quand tu r
 
 | Pour | Packs |
 | --- | --- |
-| Fenêtres | Néon, Néon rose, Noël, Noël (interface), Fond de Noël, Pixel 8-bit, Pixel (texte lisible) |
-| Among Us | Galaxie, Noël |
-| Minecraft | Néon |
-| Roblox | Néon, Noël |
+| Fenêtres | Galaxie, Fond de galaxie, Océan, Fond marin, Néon, Néon rose, Noël, Noël (interface), Fond de Noël, Pixel 8-bit, Pixel (texte lisible) |
+| Among Us | Galaxie, Océan, Noël |
+| Minecraft | Galaxie, Néon |
+| Roblox | Galaxie, Néon, Noël |
 
 Les images des packs ont été dessinées avec Gemini et ChatGPT, puis découpées et mises au bon format par les scripts du dossier `outils`.
 

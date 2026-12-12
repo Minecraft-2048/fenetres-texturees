@@ -1,0 +1,102 @@
+{
+  "nom": "Océan",
+  "description": "Vagues, corde marine, sable plein de coquillages, poissons qui nagent et bulles qui montent",
+  "auteur": "Images dessinées par Gemini",
+  "conseille": [
+    "WhatsApp"
+  ],
+  "cadre": {
+    "bande": "corde.png",
+    "epaisseur": 9,
+    "coin": "coquillage.png",
+    "tailleCoin": 30
+  },
+  "haut": {
+    "image": "vagues.png",
+    "hauteur": 46,
+    "decalage": -12
+  },
+  "bas": {
+    "image": "sable.png",
+    "hauteur": 44,
+    "decalage": 8
+  },
+  "autocollants": [
+    {
+      "image": "poisson_orange.png",
+      "coin": "haut-gauche",
+      "largeur": 80,
+      "x": 44,
+      "y": 16,
+      "rotation": -8
+    },
+    {
+      "image": "pieuvre.png",
+      "coin": "haut-droite",
+      "largeur": 76,
+      "x": 170,
+      "y": 30,
+      "rotation": 10
+    },
+    {
+      "image": "tortue.png",
+      "coin": "bas-droite",
+      "largeur": 86,
+      "x": 64,
+      "y": 50
+    },
+    {
+      "image": "crabe.png",
+      "coin": "bas-gauche",
+      "largeur": 64,
+      "x": 54,
+      "y": 36
+    }
+  ],
+  "particules": [
+    {
+      "images": [
+        "bulle1.png",
+        "bulle2.png",
+        "bulle3.png",
+        "bulle4.png"
+      ],
+      "sens": "haut",
+      "nombre": 30,
+      "taille": [
+        10,
+        26
+      ],
+      "vitesse": [
+        20,
+        50
+      ],
+      "oscillation": 14,
+      "opacite": 0.8
+    },
+    {
+      "images": [
+        "poisson_bleu.png",
+        "meduse.png",
+        "hippocampe.png",
+        "baleine.png"
+      ],
+      "sens": "flotte",
+      "nombre": 5,
+      "taille": [
+        26,
+        40
+      ],
+      "vitesse": [
+        10,
+        20
+      ],
+      "tourne": false,
+      "opacite": 0.9
+    }
+  ],
+  "effets": {
+    "vignette": 0.18,
+    "couleurVignette": "#00203A"
+  }
+}

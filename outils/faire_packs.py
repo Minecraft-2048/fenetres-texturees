@@ -1,5 +1,5 @@
 # Fabrique les packs de "Fenêtres texturées" à partir des images dessinées par l'IA (Gemini) dans outils\planches.
-# Usage : python outils\faire_packs.py
+# Usage : python outils\faire_packs.py [galaxie] [ocean]
 import json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -234,5 +234,122 @@ def main():
     icone((29, 43, 83, 255), sprites["chat"], "icone.png", d, pixel=True)
 
 
+# ---------------- packs du 12/12 : Galaxie et Océan (planches Gemini : 4 x 4 autocollants, 3 bandes, 1 fond)
+def sans_traits(img):
+    """Efface les fins traits de séparation des cases (lignes presque complètes d'une autre couleur que le fond)."""
+    a = np.asarray(img.convert("RGB")).copy()
+    fond = np.median(a.reshape(-1, 3), axis=0).astype(np.uint8)
+    autre = np.abs(a.astype(np.int16) - fond.astype(np.int16)).sum(axis=2) > 90
+    for axe in (0, 1):
+        for i in np.where(autre.mean(axis=1 - axe) > 0.85)[0]:
+            sl = slice(max(0, i - 2), i + 3)
+            if axe == 0:
+                a[sl] = fond
+            else:
+                a[:, sl] = fond
+    return Image.fromarray(a)
+
+
+def grille_nette(img, n=4, marge=0.05):
+    """Comme grille(), mais en laissant de côté les fins traits de séparation que Gemini dessine entre les cases."""
+    img = sans_traits(img)
+    c = img.width // n
+    m = int(c * marge)
+    return [rogner(detourer(img.crop((x * c + m, y * c + m, (x + 1) * c - m, (y + 1) * c - m)))) for y in range(n) for x in range(n)]
+
+
+def trois_bandes(nom):
+    b = sorted(bandes(ouvrir(nom)), key=lambda x: x.height)
+    print(nom, ":", [x.size for x in b])
+    return b[0], b[1:]
+
+
+def fond_pack(id_, nom, description, planche, couleur_icone, sprite):
+    fond = raccord_total(ouvrir(planche)).resize((512, 512), Image.LANCZOS)
+    d = ecrire_pack(id_, {"nom": nom, "description": description, "auteur": "Image dessinée par Gemini",
+                          "filtre": {"fond": {"sombre": "fond_sombre.png", "clair": "fond_clair.png", "force": 0.75, "couleur": 0.85}, "ips": 24}},
+                    {"fond_sombre.png": fond, "fond_clair.png": eclaircir(fond)})
+    icone(couleur_icone, reduire(sprite, 96), "icone.png", d)
+
+
+def galaxie():
+    p = grille_nette(ouvrir("galaxie_planche.png"))
+    noms = ["planete", "fusee", "astronaute", "soucoupe", "etoile1", "etoile2", "etoile3", "etoile4",
+            "comete", "lune", "satellite", "extraterrestre", "terre", "etoile_filante", "trou_noir", "asteroide"]
+    s = dict(zip(noms, p))
+    fine, autres = trois_bandes("galaxie_bandes.png")
+    guirlande, asteroides = autres[0], autres[-1]
+    imgs = {f"{n}.png": reduire(im, 96 if n.startswith("etoile") and n[-1].isdigit() else 240) for n, im in s.items()}
+    imgs.update({"cadre_etoiles.png": reduire(raccord_horizontal(fine), 1400), "guirlande.png": reduire(raccord_horizontal(guirlande), 1400),
+                 "asteroides.png": reduire(raccord_horizontal(asteroides), 1400)})
+    d = ecrire_pack("galaxie", {
+        "nom": "Galaxie",
+        "description": "Guirlande de planètes, ceinture d'astéroïdes, astronaute, fusée et étoiles qui scintillent",
+        "auteur": "Images dessinées par Gemini",
+        "conseille": ["ChatGPT", "Claude"],
+        "cadre": {"bande": "cadre_etoiles.png", "epaisseur": 9, "coin": "etoile3.png", "tailleCoin": 26},
+        "haut": {"image": "guirlande.png", "hauteur": 40, "decalage": -8},
+        "bas": {"image": "asteroides.png", "hauteur": 50, "decalage": 10},
+        "autocollants": [
+            {"image": "astronaute.png", "coin": "haut-gauche", "largeur": 84, "x": 40, "y": 12, "rotation": -12},
+            {"image": "planete.png", "coin": "haut-droite", "largeur": 96, "x": 170, "y": 28, "rotation": 8},
+            {"image": "fusee.png", "coin": "bas-droite", "largeur": 72, "x": 62, "y": 62, "rotation": 18},
+            {"image": "extraterrestre.png", "coin": "bas-gauche", "largeur": 58, "x": 52, "y": 46},
+        ],
+        "particules": [
+            {"images": [f"etoile{i}.png" for i in range(1, 5)], "sens": "scintille", "nombre": 26, "taille": [10, 22], "tourne": False, "opacite": 0.95},
+            {"images": ["comete.png", "etoile_filante.png", "lune.png", "terre.png", "soucoupe.png", "satellite.png"], "sens": "flotte",
+             "nombre": 6, "taille": [22, 34], "vitesse": [10, 22], "tourne": False, "opacite": 0.9},
+        ],
+        "effets": {"vignette": 0.18, "couleurVignette": "#0A0630"},
+    }, imgs)
+    icone((20, 18, 60, 255), s["planete"], "icone.png", d)
+    fond_pack("fond-de-galaxie", "Fond de galaxie", "Remplace la couleur de fond de l'appli par un ciel de galaxie étoilé (les vidéos deviennent un peu moins fluides)",
+              "galaxie_fond.png", (12, 10, 40, 255), s["etoile3"])
+
+
+def ocean():
+    p = grille_nette(ouvrir("ocean_planche.png"))
+    noms = ["poisson_orange", "poisson_bleu", "tortue", "pieuvre", "bulle1", "bulle2", "bulle3", "bulle4",
+            "etoile_mer", "coquillage", "hippocampe", "crabe", "meduse", "corail", "algue", "baleine"]
+    s = dict(zip(noms, p))
+    corde, autres = trois_bandes("ocean_bandes.png")
+    bleu = lambda im: np.asarray(im.convert("RGB")).astype(np.float32)[..., 2].mean() - np.asarray(im.convert("RGB")).astype(np.float32)[..., 0].mean()
+    vagues, sable = sorted(autres[:2], key=bleu, reverse=True)
+    imgs = {f"{n}.png": reduire(im, 96 if n.startswith("bulle") else 240) for n, im in s.items()}
+    imgs.update({"corde.png": reduire(raccord_horizontal(corde), 1400), "vagues.png": reduire(raccord_horizontal(vagues), 1400),
+                 "sable.png": reduire(raccord_horizontal(sable), 1400)})
+    d = ecrire_pack("ocean", {
+        "nom": "Océan",
+        "description": "Vagues, corde marine, sable plein de coquillages, poissons qui nagent et bulles qui montent",
+        "auteur": "Images dessinées par Gemini",
+        "conseille": ["WhatsApp"],
+        "cadre": {"bande": "corde.png", "epaisseur": 9, "coin": "coquillage.png", "tailleCoin": 30},
+        "haut": {"image": "vagues.png", "hauteur": 46, "decalage": -12},
+        "bas": {"image": "sable.png", "hauteur": 44, "decalage": 8},
+        "autocollants": [
+            {"image": "poisson_orange.png", "coin": "haut-gauche", "largeur": 80, "x": 44, "y": 16, "rotation": -8},
+            {"image": "pieuvre.png", "coin": "haut-droite", "largeur": 76, "x": 170, "y": 30, "rotation": 10},
+            {"image": "tortue.png", "coin": "bas-droite", "largeur": 86, "x": 64, "y": 50},
+            {"image": "crabe.png", "coin": "bas-gauche", "largeur": 64, "x": 54, "y": 36},
+        ],
+        "particules": [
+            {"images": [f"bulle{i}.png" for i in range(1, 5)], "sens": "haut", "nombre": 30, "taille": [10, 26], "vitesse": [20, 50],
+             "oscillation": 14, "opacite": 0.8},
+            {"images": ["poisson_bleu.png", "meduse.png", "hippocampe.png", "baleine.png"], "sens": "flotte", "nombre": 5,
+             "taille": [26, 40], "vitesse": [10, 20], "tourne": False, "opacite": 0.9},
+        ],
+        "effets": {"vignette": 0.18, "couleurVignette": "#00203A"},
+    }, imgs)
+    icone((10, 60, 110, 255), s["poisson_orange"], "icone.png", d)
+    fond_pack("fond-marin", "Fond marin", "Remplace la couleur de fond de l'appli par de l'eau sous-marine (les vidéos deviennent un peu moins fluides)",
+              "ocean_fond.png", (8, 30, 60, 255), s["bulle4"])
+
+
+NOUVEAUX = {"galaxie": galaxie, "ocean": ocean}
+
+
 if __name__ == "__main__":
-    main()
+    # sans argument : les packs de Noël et Pixel ; sinon seulement ceux nommés (galaxie, ocean)
+    for n in sys.argv[1:] or ["noel-pixel"]:
+        (main if n == "noel-pixel" else NOUVEAUX[n])()

@@ -1,0 +1,14 @@
+{
+  "nom": "Fond de galaxie",
+  "description": "Remplace la couleur de fond de l'appli par un ciel de galaxie étoilé (les vidéos deviennent un peu moins fluides)",
+  "auteur": "Image dessinée par Gemini",
+  "filtre": {
+    "fond": {
+      "sombre": "fond_sombre.png",
+      "clair": "fond_clair.png",
+      "force": 0.75,
+      "couleur": 0.85
+    },
+    "ips": 24
+  }
+}
