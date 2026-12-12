@@ -36,8 +36,10 @@ Rien n'est modifié dans l'appli. Les thèmes se remettent tout seuls quand tu r
 | --- | --- |
 | Fenêtres | Galaxie, Fond de galaxie, Océan, Fond marin, Néon, Néon rose, Noël, Noël (interface), Fond de Noël, Pixel 8-bit, Pixel (texte lisible) |
 | Among Us | Galaxie, Océan, Noël |
-| Minecraft | Galaxie, Néon |
+| Minecraft | Galaxie (blocs, objets, HUD, boutons, ciel, panorama du menu, eau et lave animées, PBR), Néon |
 | Roblox | Galaxie, Néon, Noël |
+
+Le pack Minecraft Galaxie contient aussi des cartes PBR au format LabPBR (relief, reflets, étoiles qui brillent dans le noir). Pour les voir, il faut des shaders : dans Complementary, mettre **RP Support** sur **labPBR** ; il se refait avec `python -I outils/minecraft_galaxie.py`.
 
 Les images des packs ont été dessinées avec Gemini et ChatGPT, puis découpées et mises au bon format par les scripts du dossier `outils`.
 

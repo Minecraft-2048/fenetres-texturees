@@ -343,8 +343,9 @@ PACKS_A_FAIRE = {
                                           "Galaxie : gant d'astronaute, curseur fusée, viseur doré, soleil éclatant et lune bleue (images faites avec Gemini)", False),
     "amongus-ocean": lambda: pack_among_us("amongus-ocean-gemini.png", "Océan",
                                            "Océan : boutons d'action sous-marins, conque, trident, mine marine et carte au trésor " + BOUTONS + " — images faites avec Gemini"),
-    "minecraft-galaxie": lambda: pack_minecraft("Galaxie", ("minecraft-galaxie-gemini-1.png", "minecraft-galaxie-gemini-2.png"),
-                                                "Galaxie : roche d'astéroïde, cristaux, étoiles et nébuleuses (textures faites avec Gemini)"),
+    # le pack Galaxie complet (variantes, objets, HUD, menus, ciel, PBR) a son propre programme
+    "minecraft-galaxie": lambda: subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                                                    "minecraft_galaxie.py")], check=True),
 }
 
 if __name__ == "__main__":

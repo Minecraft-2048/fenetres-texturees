@@ -270,7 +270,9 @@ namespace FenetresTexturees
             {
                 using (var c = new J.ContenuPack(p.Chemin))
                 {
-                    var imgs = c.Fichiers().Where(J.Images.EstImage).OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
+                    var imgs = c.Fichiers().Where(J.Images.EstImage)
+                        .Where(x => !x.EndsWith("_n.png", StringComparison.OrdinalIgnoreCase) && !x.EndsWith("_s.png", StringComparison.OrdinalIgnoreCase))   // cartes PBR (relief, reflets) : pas des images à montrer
+                        .OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
                     total = imgs.Count;
                     foreach (var rel in imgs.Take(60))
                         try { var b = J.Images.Charger(c.Lire(rel), rel, 96); if (b != null) l.Add(Tuple.Create(rel, b)); } catch { }
